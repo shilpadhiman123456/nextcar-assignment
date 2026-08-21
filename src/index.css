@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-xs: 420px;
+}
+
+@font-face {
+  font-family: "Shrikhand";
+  src: url("./assets/fonts/Shrikhand-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --background: #f5f6fa;
+  --foreground: #111111;
+  --header-bg:  var(--background);
+  --surface: #f0f1f5;
+  --surface-hover: #e6e7ec;
+  --border-color: rgba(0, 0, 0, 0.14);
+  --muted-text: rgba(0, 0, 0, 0.58);
+  --button-bg: rgba(235, 235, 235, 0.92);
+  --button-border: rgba(0, 0, 0, 0.14);
+  --accent: #d00000;
+  --timeline-bg: rgba(0, 0, 0, 0.12);
+  --glow: rgba(208, 0, 0, 0.14);
+  --hero-background: #f5f6fa;
+  --hero-glow: radial-gradient(circle, rgba(208, 0, 0, 0.10) 0%, rgba(208, 0, 0, 0.04) 42%, transparent 76%);
+  --hero-light: linear-gradient(to bottom, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.34) 35%, transparent 100%);
+  --hero-light-soft: linear-gradient(to bottom, rgba(255,255,255,0.50) 0%, rgba(255,255,255,0.18) 40%, transparent 100%);
+  --star-opacity: 0.10;
+  --bottom-opacity: 0.92;
+}
+
+html.dark {
+  --background: #000000;
+  --foreground: #ffffff;
+  --header-bg: #050505;
+  --surface: #252525;
+  --surface-hover: #333333;
+  --border-color: rgba(255, 255, 255, 0.12);
+  --muted-text: rgba(255, 255, 255, 0.58);
+  --button-bg: rgba(37, 37, 37, 0.92);
+  --button-border: rgba(255, 255, 255, 0.12);
+  --accent: #d00000;
+  --timeline-bg: rgba(255, 255, 255, 0.15);
+  --glow: rgba(255, 255, 255, 0.10);
+   --hero-background: var(--background);
+  --hero-glow: radial-gradient(circle, rgba(208, 0, 0, 0.10) 0%, rgba(208, 0, 0, 0.04) 45%, transparent 75%);
+  --hero-light: linear-gradient(to bottom, rgba(120,120,130,0.10) 0%, rgba(120,120,130,0.04) 35%, transparent 100%);
+  --hero-light-soft: linear-gradient(to bottom, rgba(120,120,130,0.06) 0%, rgba(120,120,130,0.025) 35%, transparent 100%);
+  --hero-glow: radial-gradient(circle, rgba(190,0,0,.34) 0%, rgba(120,0,0,.18) 42%, transparent 76%);
+  --hero-light: linear-gradient(to bottom, rgba(255,255,255,.48) 0%, rgba(255,255,255,.40) 10%, rgba(255,255,255,.17) 38%, transparent 100%);
+  --hero-light-soft: linear-gradient(to bottom, rgba(255,255,255,.18) 0%, rgba(255,255,255,.11) 22%, rgba(255,255,255,.05) 50%, transparent 100%);
+  --star-opacity: .70;
+  --bottom-opacity: 1;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; width: 100%; min-height: 100%; }
+html { background: var(--background); color: var(--foreground); color-scheme: light; overflow: hidden; }
+html.dark { color-scheme: dark; }
+body { margin: 0; min-width: 0; min-height: 100dvh; background: var(--background); color: var(--foreground); font-family: Arial, Helvetica, sans-serif; overflow: hidden; transition: background .3s ease, color .3s ease; }
+button { cursor: pointer; }
+img { max-width: 100%; }
+
+/* Responsive composition. Desktop geometry is intentionally preserved at 1024px+. */
+.nextcar-app-shell, .nextcar-stage, .nextcar-hero { width: 100%; height: 100dvh; min-width: 0; }
+.nextcar-stage { position: relative; background: var(--background); color: var(--foreground); overflow: hidden; isolation: isolate; }
+.nextcar-hero { min-height: 0 !important; background: var(--hero-background) !important; transition: background .3s ease, color .3s ease; }
+.nextcar-hero-layer { position: absolute; inset: 0; z-index: 1; }
+.nextcar-navigation-layer { position: absolute; inset: 0; z-index: 500; pointer-events: none; }
+.nextcar-navigation-layer > * { pointer-events: auto; }
+.nextcar-header-layer { position: relative; z-index: 120; }
+.nextcar-header { background: var(--header-bg); color: var(--foreground); }
+.nextcar-title-block { max-width: min(845px, calc(100vw - 180px)); }
+.nextcar-title { color: var(--foreground); }
+.nextcar-subtitle { color: var(--muted-text); }
+.nextcar-performance-layer, .nextcar-timeline-layer, .nextcar-delivery-layer { position: absolute; inset: 0; pointer-events: none; }
+.nextcar-performance-layer { z-index: 25; }
+.nextcar-timeline-layer { z-index: 30; }
+.nextcar-delivery-layer { z-index: 40; }
+.nextcar-circle-layer { z-index: 8 !important; }
+.nextcar-performance { max-width: min(520px, 92vw); }
+.nextcar-side-nav { pointer-events: auto !important; }
+.nextcar-side-tooltip { z-index: 600 !important; }
+
+@media (max-width: 1023px) {
+  .nextcar-title-block { max-width: calc(100vw - 130px); }
+  .nextcar-title { white-space: nowrap; }
+}
+
+@media (max-width: 767px) {
+  html, body, #root { min-height: 100dvh; }
+  .nextcar-header { height: clamp(58px, 9vh, 70px) !important; padding-inline: clamp(12px, 4vw, 20px) !important; }
+  .nextcar-header img { width: clamp(82px, 20vw, 108px) !important; height: auto !important; }
+  .nextcar-header button { width: clamp(68px, 18vw, 82px) !important; height: clamp(34px, 8vw, 40px) !important; gap: clamp(8px, 2.5vw, 12px) !important; }
+  .nextcar-back-button { left: clamp(8px, 3vw, 18px) !important; top: clamp(82px, 14vh, 110px) !important; width: clamp(30px, 8vw, 36px) !important; height: clamp(30px, 8vw, 36px) !important; }
+  .nextcar-top-actions { right: clamp(8px, 3vw, 18px) !important; top: clamp(82px, 14vh, 110px) !important; gap: clamp(4px, 1.2vw, 7px) !important; }
+  .nextcar-top-actions button { width: clamp(30px, 8vw, 36px) !important; height: clamp(30px, 8vw, 36px) !important; }
+  .nextcar-title-block { top: clamp(92px, 15vh, 125px) !important; max-width: calc(100vw - 92px) !important; }
+  .nextcar-title { font-size: clamp(19px, 6.4vw, 34px) !important; line-height: 1.08 !important; white-space: nowrap !important; }
+  .nextcar-subtitle { margin-top: 6px !important; font-size: clamp(8px, 2.5vw, 12px) !important; line-height: 1.3 !important; max-width: 230px !important; }
+  .nextcar-title-underline { margin-top: 5px !important; height: 2px !important; }
+
+  .nextcar-performance { top: clamp(215px, 32vh, 285px) !important; width: min(88vw, 430px) !important; height: clamp(220px, 42vh, 300px) !important; max-width: none !important; }
+  .nextcar-performance > div:nth-child(1) { width: clamp(125px, 32vw, 180px) !important; height: clamp(125px, 32vw, 180px) !important; }
+  .nextcar-performance > div:nth-child(2) { width: clamp(108px, 28vw, 165px) !important; height: clamp(108px, 28vw, 165px) !important; }
+  .nextcar-performance-stat { font-size: 1em; }
+  .nextcar-performance-stat > div:first-child { font-size: clamp(9px, 2.5vw, 14px) !important; }
+  .nextcar-performance-stat > div:last-child { font-size: clamp(6px, 1.65vw, 8px) !important; margin-top: 3px !important; }
+
+  .nextcar-circle-1 { width: min(74vw, 420px) !important; height: min(74vw, 420px) !important; min-width: 0 !important; min-height: 0 !important; top: 58% !important; }
+  .nextcar-circle-2 { width: min(108vw, 610px) !important; height: min(92vw, 520px) !important; min-width: 0 !important; min-height: 0 !important; top: 58% !important; }
+  .nextcar-circle-3 { width: min(145vw, 820px) !important; height: min(112vw, 640px) !important; min-width: 0 !important; min-height: 0 !important; top: 58% !important; }
+
+  .nextcar-side-nav { transform-origin: center !important; }
+  .nextcar-side-nav-left { left: clamp(2px, 1.5vw, 12px) !important; top: clamp(225px, 33vh, 310px) !important; transform: scale(.62) !important; }
+  .nextcar-side-nav-right { right: clamp(2px, 1.5vw, 12px) !important; top: clamp(225px, 33vh, 310px) !important; transform: scale(.62) !important; }
+  .nextcar-side-nav .side-tooltip { font-size: clamp(7px, 1.8vw, 9px) !important; }
+
+  .nextcar-timeline-track { width: min(92vw, 620px) !important; top: 58% !important; }
+  .nextcar-timeline-car-image { width: clamp(58px, 14vw, 92px) !important; height: clamp(58px, 14vw, 92px) !important; }
+  .nextcar-timeline-car { top: 14px !important; }
+  .nextcar-timeline-card { top: clamp(-66px, -10vw, -46px) !important; }
+  .nextcar-timeline-card > div { min-width: clamp(72px, 18vw, 105px) !important; padding: 6px !important; }
+
+  .nextcar-idle-car { width: clamp(118px, 34vw, 190px) !important; height: clamp(118px, 34vw, 190px) !important; }
+}
+
+@media (max-width: 419px) {
+  .nextcar-title-block { top: 98px !important; max-width: calc(100vw - 74px) !important; }
+  .nextcar-title { font-size: clamp(17px, 5.5vw, 23px) !important; }
+  .nextcar-subtitle { font-size: 8px !important; }
+  .nextcar-back-button, .nextcar-top-actions { top: 88px !important; }
+  .nextcar-top-actions { gap: 3px !important; }
+  .nextcar-top-actions button, .nextcar-back-button { width: 29px !important; height: 29px !important; }
+  .nextcar-performance { top: 250px !important; height: 250px !important; width: 88vw !important; }
+  .nextcar-performance > div:nth-child(1) { width: 125px !important; height: 125px !important; }
+  .nextcar-performance > div:nth-child(2) { width: 105px !important; height: 105px !important; }
+  .nextcar-circle-1 { top: 59% !important; width: 72vw !important; height: 72vw !important; }
+  .nextcar-circle-2 { top: 59% !important; width: 105vw !important; height: 88vw !important; }
+  .nextcar-circle-3 { top: 59% !important; width: 138vw !important; height: 108vw !important; }
+  .nextcar-side-nav-left, .nextcar-side-nav-right { top: 300px !important; transform: scale(.55) !important; }
+  .nextcar-timeline-track { top: 57% !important; width: 94vw !important; }
+}
+
+@media (min-width: 420px) and (max-width: 639px) {
+  .nextcar-title-block { top: 96px !important; }
+  .nextcar-title { font-size: clamp(22px, 5.6vw, 32px) !important; }
+  .nextcar-performance { top: 245px !important; }
+  .nextcar-circle-1 { top: 58% !important; }
+  .nextcar-circle-2 { top: 58% !important; }
+  .nextcar-circle-3 { top: 58% !important; }
+  .nextcar-side-nav-left, .nextcar-side-nav-right { top: 295px !important; }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .nextcar-header { height: 70px !important; padding-inline: 22px !important; }
+  .nextcar-title-block { top: 100px !important; max-width: calc(100vw - 170px) !important; }
+  .nextcar-title { font-size: clamp(32px, 5.2vw, 46px) !important; }
+  .nextcar-performance { top: 220px !important; width: min(70vw, 520px) !important; height: 300px !important; }
+  .nextcar-circle-1 { top: 57% !important; width: min(50vw, 460px) !important; height: min(50vw, 460px) !important; }
+  .nextcar-circle-2 { top: 57% !important; width: min(80vw, 760px) !important; height: min(68vw, 640px) !important; }
+  .nextcar-circle-3 { top: 57% !important; width: min(105vw, 1000px) !important; height: min(82vw, 760px) !important; }
+  .nextcar-side-nav-left { left: 8px !important; top: 31vh !important; transform: scale(.72) !important; }
+  .nextcar-side-nav-right { right: 8px !important; top: 31vh !important; transform: scale(.72) !important; }
+  .nextcar-timeline-track { width: min(86vw, 900px) !important; top: 55% !important; }
+  .nextcar-timeline-car-image { width: clamp(82px, 13vw, 135px) !important; height: clamp(82px, 13vw, 135px) !important; }
+}
+
+@media (max-height: 680px) and (max-width: 1023px) {
+  .nextcar-title-block { top: 82px !important; }
+  .nextcar-performance { top: 190px !important; }
+  .nextcar-circle-1, .nextcar-circle-2, .nextcar-circle-3 { top: 60% !important; }
+  .nextcar-side-nav-left, .nextcar-side-nav-right { top: 260px !important; }
+  .nextcar-timeline-track { top: 59% !important; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .nextcar-title-block { top: 74px !important; }
+  .nextcar-title { font-size: clamp(18px, 4vw, 32px) !important; }
+  .nextcar-subtitle { margin-top: 2px !important; }
+  .nextcar-back-button, .nextcar-top-actions { top: 72px !important; }
+  .nextcar-performance { top: 145px !important; height: 210px !important; }
+  .nextcar-circle-1, .nextcar-circle-2, .nextcar-circle-3 { top: 63% !important; }
+  .nextcar-side-nav-left, .nextcar-side-nav-right { top: 150px !important; }
+  .nextcar-timeline-track { top: 62% !important; }
+}
+
+@media (min-width: 1024px) {
+  .nextcar-stage { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+/* Delivery animation scales from the viewport, not from desktop widths. */
+@media (max-width: 767px) {
+  .nextcar-delivery img[src*="vehicle-delivery-truck"] { width: min(88vw, 520px) !important; max-width: none !important; }
+  .nextcar-delivery div[class*="h-[50px]"] { width: clamp(42px, 12vw, 58px) !important; height: clamp(42px, 12vw, 58px) !important; }
+}
+@media (max-width: 419px) {
+  .nextcar-delivery img[src*="vehicle-delivery-truck"] { width: 92vw !important; }
+}
